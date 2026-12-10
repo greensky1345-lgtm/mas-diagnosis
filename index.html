@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MAS 진입 준비도 진단 v1.12 · 이유선행정사 제작</title>
+<title>MAS 진입 준비도 진단 v1.13 · 이유선행정사 제작</title>
 <style>
 :root{
   --navy:#14284b; --navy2:#1f3d70; --blue:#2f6fd6; --blue-l:#e8f0fd; --ink:#1b2333; --sub:#5b667a; --line:#dfe4ec;
@@ -42,6 +42,11 @@ main{min-width:0}
 .panel{display:none}
 .viz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px}
 .viz-card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;break-inside:avoid}
+.viz-sec{grid-column:1/-1;margin:6px 0 -4px;font-size:15px;color:#14284b;border-bottom:2px solid #14284b;padding-bottom:4px}
+.viz-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.viz-kpi{border:1px solid var(--line);border-left:4px solid #2f6fd6;border-radius:10px;padding:8px 12px;background:#fff}
+.viz-kpi.warn{border-left-color:#c0392b}
+.viz-kpi .k{font-size:12px;color:#5b667a}.viz-kpi .v{font-size:19px;font-weight:800;color:#14284b;margin:2px 0}.viz-kpi.warn .v{color:#c0392b}.viz-kpi .s{font-size:11.5px;color:#5b667a}
 .viz-dec{margin-top:8px;background:#eef4fd;border-left:4px solid #2f6fd6;border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.55;color:#1b2333}
 @media print{.viz-grid{grid-template-columns:1fr 1fr}}
 .panel.on{display:block}
@@ -170,8 +175,8 @@ input[type=range]{width:100%}
 <header class="top">
   <div class="top-in">
     <div class="brand">
-      <div class="meta">전자조달시스템의 이해 · 이유선행정사 제작 · 261211 제작 · <span id="verTxt">v1.12</span></div>
-      <h1>MAS 진입 준비도 진단 <span class="ver">v1.12 · 이유선행정사 제작</span></h1>
+      <div class="meta">전자조달시스템의 이해 · 이유선행정사 제작 · 261211 제작 · <span id="verTxt">v1.13</span></div>
+      <h1>MAS 진입 준비도 진단 <span class="ver">v1.13 · 이유선행정사 제작</span></h1>
       <p>우리 제품을 나라장터 종합쇼핑몰에 올리려면 무엇이 필요한가? 자격요건·사전심사 점수·2단계경쟁력·서류·일정을 한 번에 진단합니다.</p>
     </div>
     <div class="acts">
@@ -410,7 +415,7 @@ input[type=range]{width:100%}
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
             <label class="btn sm">계약 CSV 불러오기<input type="file" id="fileCsv" accept=".csv,text/csv" hidden></label>
             <button class="btn sm" id="btnCsvReset">예시 데이터로</button>
-            <a class="btn sm" download href="261211_이유선행정사_v1.12_MAS계약현황_샘플.csv">샘플 CSV 받기</a>
+            <a class="btn sm" download href="261211_이유선행정사_v1.13_MAS계약현황_샘플.csv">샘플 CSV 받기</a>
             <span id="dataSrc" class="badge b-amber">시연용 가상 데이터</span>
           </div>
         </div>
@@ -418,7 +423,7 @@ input[type=range]{width:100%}
         <div class="item-list"><table><thead><tr><th>품목명</th><th>세부품명번호</th><th class="num">계약업체</th><th class="num" id="thContracts">계약건수</th><th class="num">평균 할인율</th><th class="c">경쟁 강도</th></tr></thead><tbody id="itemRows"></tbody></table></div>
         <div id="itemDetail"></div>
         <details style="margin-top:10px;font-size:13px"><summary style="cursor:pointer;color:var(--blue);font-weight:600">CSV 형식 안내</summary>
-          <p>첫 줄 머리글. 필수 열: <code>세부품명번호, 품목명, 업체명, 계약번호</code> · 선택 열: <code>업체식별번호, 계약금액, 할인율, 기준일</code>. UTF-8과 EUC-KR(엑셀 기본 저장)을 자동 인식합니다. 같은 폴더의 <b>261211_이유선행정사_v1.12_MAS계약현황_샘플.csv</b>로 시험해 보세요. 계약 건수는 계약번호, 업체 수는 업체식별번호(없으면 업체명)로 중복 제거합니다.</p></details>
+          <p>첫 줄 머리글. 필수 열: <code>세부품명번호, 품목명, 업체명, 계약번호</code> · 선택 열: <code>업체식별번호, 계약금액, 할인율, 기준일</code>. UTF-8과 EUC-KR(엑셀 기본 저장)을 자동 인식합니다. 같은 폴더의 <b>261211_이유선행정사_v1.13_MAS계약현황_샘플.csv</b>로 시험해 보세요. 계약 건수는 계약번호, 업체 수는 업체식별번호(없으면 업체명)로 중복 제거합니다.</p></details>
       </div>
     </section>
 
@@ -426,7 +431,7 @@ input[type=range]{width:100%}
     <section class="panel" id="tab-viz">
       <div class="card">
         <h2 style="margin-top:0">조달데이터 시각화 → 의사결정</h2>
-        <p class="muted" style="margin:4px 0 12px">나라장터 실제 데이터로 시장 규모·경쟁 구조·가격 수준·수요 시점을 그래프로 보고, 그래프마다 “그래서 무엇을 결정하나”를 자동으로 적습니다. 마지막 레이더는 우리 회사 준비도입니다. 그래프는 외부 라이브러리 없이 브라우저에서 그립니다.</p>
+        <p class="muted" style="margin:4px 0 12px">요약 지표 6개와 그래프 10개로 A. 시장(규모·경쟁·가격·수요·업무 흐름)과 B. 우리 회사(준비도·사전심사 점수·2단계경쟁력·가격 위치·일정)를 보고, 그래프마다 “그래서 무엇을 결정하나”를 자동으로 적습니다. 그래프는 외부 라이브러리 없이 브라우저에서 그립니다.</p>
         <div id="vizOut"></div>
       </div>
     </section>
@@ -631,12 +636,12 @@ input[type=range]{width:100%}
     </div>
   </aside>
 </div>
-<div class="foot">이유선행정사 제작 · 261211 제작 · v1.12 · MAS 진입 준비도 진단 · 근거: 조달청 다수공급자계약 업무처리규정·입찰참가자격 사전심사 세부기준·2단계경쟁 업무처리기준(2026. 1. 개정 반영). 사전 진단용이며 법적 판단이 아닙니다.</div>
+<div class="foot">이유선행정사 제작 · 261211 제작 · v1.13 · MAS 진입 준비도 진단 · 근거: 조달청 다수공급자계약 업무처리규정·입찰참가자격 사전심사 세부기준·2단계경쟁 업무처리기준(2026. 1. 개정 반영). 사전 진단용이며 법적 판단이 아닙니다.</div>
 <div class="toast" id="toast"></div>
 
 <script>
 'use strict';
-const APP = {name:'MAS진입준비도진단', ver:'v1.12', made:'261211', by:'이유선행정사'};
+const APP = {name:'MAS진입준비도진단', ver:'v1.13', made:'261211', by:'이유선행정사'};
 const TAG = APP.made + '_' + APP.by + '_' + APP.ver;
 const LABEL = APP.by + ' 제작 · ' + APP.made + ' 제작 · ' + APP.ver;
 const LS_KEY = 'mas-diag-' + APP.ver;
@@ -1780,16 +1785,90 @@ function vizRadar(D){
   const dec=`종합 준비도 ${A.idx}점(${A.grade}등급), 사전심사 예상 ${A.pq.total}점 / 통과선 ${A.pq.pass}점. → ${weak.length?'가장 약한 '+weak.map(x=>x.k+'('+Math.round(x.v*100)+'%)').join('·')+'부터 보완합니다. ':'모든 항목이 기준선 이상이라 신청 서류 검토 단계로 넘어갑니다. '}${gain?'점수를 가장 많이 올리는 한 가지: '+gain.label+' (+'+gain.gain+'점, '+gain.how+').':''} ${A.pq.ok?'지금 신청해도 사전심사 통과 가능권입니다.':'통과선까지 '+r1(A.pq.pass-A.pq.total)+'점이 부족하므로 지금 신청하지 말고 보완 후 신청합니다(탈락 시 60일 재신청 제한).'}`;
   return {svg:vSvg(W,H,g,'준비도 레이더'),dec};
 }
-const VIZ_LIST=[['trend','① 시장 규모: 월별 조달금액 추이','나라장터쇼핑몰 품목정보 · 월별 집계',vizTrend],['vend','② 경쟁 구조: MAS 납품 상위 업체 점유율','나라장터쇼핑몰 품목정보 · 납품요구 실적',vizVend],['rate','③ 가격 수준: 공고별 낙찰률 분포','계약과정통합공개 · 입찰공고정보(낙찰하한율)',vizRate],['plan','④ 수요 시점: 발주계획 기관별 금액','발주계획현황',vizPlan],['radar','⑤ 우리 회사 준비도','진단 입력값(사전심사·필수요건·서류·2단계경쟁력)',vizRadar]];
+const VIZ_LIST=[['trend','① 시장 규모: 월별 조달금액 추이','나라장터쇼핑몰 품목정보 · 월별 집계',vizTrend],['vend','② 경쟁 구조: MAS 납품 상위 업체 점유율','나라장터쇼핑몰 품목정보 · 납품요구 실적',vizVend],['rate','③ 가격 수준: 공고별 낙찰률 분포','계약과정통합공개 · 입찰공고정보(낙찰하한율)',vizRate],['plan','④ 수요 시점: 발주계획 기관별 금액','발주계획현황',vizPlan],['funnel','⑤ 업무 흐름: 조달 단계별 건수','발주계획·사전규격·입찰공고·계약과정·쇼핑몰 품목정보',vizFunnel],
+ ['radar','⑥ 우리 회사 준비도 레이더','진단 입력값(사전심사·필수요건·서류·2단계경쟁력)',vizRadar],['steps','⑦ 사전심사 점수 → 통과선까지','사전심사 배점표(2026. 1. 개정) · 진단 입력값',vizSteps],['comp','⑧ 2단계경쟁력 항목별 득점','2단계경쟁 평가 기준 · 진단 입력값',vizComp],['price','⑨ 가격 위치: 거래실례 → 계약단가 → 투찰가','가격 시뮬레이션 입력값',vizPrice],['gantt','⑩ 등재까지 준비 일정','필수요건·조달청 처리 기간',vizGantt]];
+/* ───── v1.13: 시각화 추가 (요약 지표·깔때기·점수 계단·2단계 항목·가격 위치·준비 일정) ───── */
+function vBarRows(rows,opt){ // rows:[{k,v,max,lab,c}]
+  const W=560,rh=opt&&opt.rh||28,T=6,L=opt&&opt.L||130,R=110,H=T+rows.length*rh+6;let g='';
+  rows.forEach((x,i)=>{const y=T+i*rh,full=W-L-R,w=full*clamp(x.v/(x.max||1),0,1);
+    g+=vT(L-8,y+17,x.k,{a:'end',c:'#1b2333'})+`<rect x="${L}" y="${y+4}" width="${full}" height="16" rx="3" fill="${VZ.grid}"/>`+`<rect x="${L}" y="${y+4}" width="${Math.max(2,w)}" height="16" rx="3" fill="${x.c||VZ.blue}"/>`+vT(L+full+6,y+17,x.lab,{a:'start',fs:10.5,c:x.c===VZ.red?VZ.red:VZ.sub,b:x.c===VZ.red?1:0});});
+  return vSvg(W,H,g,opt&&opt.label||'막대');
+}
+/* ⑤ 조달 단계 깔때기 */
+function vizFunnel(D){
+  const st=[['발주계획',(S.plans&&S.plans.list||[]).length],['사전규격',(S.pres&&S.pres.list||[]).length],['입찰공고',(S.bids&&S.bids.list||[]).length],['낙찰 확인',Object.values(S.flows||{}).filter(f=>f.win&&f.win.length).length],['MAS 납품요구',S.apiSum?S.apiSum.reqs:0]];
+  if(!st.some(x=>x[1]))return {svg:vEmpty('품목을 조회하면 조달 단계별 건수가 표시됩니다.'),dec:''};
+  const W=560,H=40+st.length*34,mx=Math.max(...st.map(x=>x[1]))||1,cx=300;let g='';
+  st.forEach(([k,n],i)=>{const w=Math.max(30,330*n/mx),y=10+i*34;g+=`<rect x="${cx-w/2}" y="${y}" width="${w}" height="26" rx="4" fill="${i===st.length-1?VZ.navy:VZ.blue}" fill-opacity="${1-i*0.12}"/>`+vT(cx,y+18,fmt(n)+'건',{c:'#fff',b:1})+vT(cx-175,y+18,k,{a:'end',c:'#1b2333'});});
+  g+=vT(W-8,H-6,'같은 품목의 업무 흐름: 발주계획 → 사전규격 → 공고 → 낙찰 → MAS 납품',{a:'end',fs:10});
+  const pl=st[0][1],bd=st[2][1];
+  const dec=`이 품목은 발주계획 ${pl}건 · 사전규격 ${st[1][1]}건 · 입찰공고 ${bd}건 · 낙찰 확인 ${st[3][1]}건 · MAS 납품요구 ${fmt(st[4][1])}건이 보입니다. → ${pl?'공고보다 앞선 발주계획·사전규격 단계에서 기관을 미리 알 수 있으므로, 이 단계에서 규격 의견을 내고 참가자격을 갖춰 두는 것이 이기는 순서입니다.':'발주계획이 잡히지 않아 공고와 MAS 납품 실적 위주로 판단합니다.'} MAS 등재 후에는 공고 없이 납품요구(2단계경쟁)로 판매됩니다.`;
+  return {svg:vSvg(W,H,g,'조달 단계 깔때기'),dec};
+}
+/* ⑦ 사전심사 점수 계단(현재 → 보완 → 통과선) */
+function vizSteps(D){
+  const pq=D.A.pq,parts=[['납품실적',pq.track],['기술·인력',pq.tech],['신용',pq.credit],['고객만족',pq.sat],['신인도',pq.post+pq.pen]];
+  const gains=[];let tot=pq.total;const used={};
+  (typeof pqGains==='function'?pqGains():[]).forEach(x=>{const key=x.label.slice(0,4);if(used[key]||gains.length>=3)return;used[key]=1;gains.push(x);});
+  const W=560,H=250,L=40,R=16,T=24,B=58,max=Math.max(100*0.0+pq.pass+10,pq.total+gains.reduce((s,x)=>s+x.gain,0)+5),n=parts.length+gains.length+1,bw=(W-L-R)/n,Y=v=>T+(H-T-B)*(1-v/max);let g='',acc=0,i=0;
+  for(let k=0;k<=max;k+=20)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(k)}" y2="${Y(k)}" stroke="${VZ.grid}"/>`+vT(L-6,Y(k)+4,k,{a:'end',fs:10});
+  const bar=(lab,from,to,c,txt)=>{const x=L+i*bw+bw*0.15,w=bw*0.7;g+=`<rect x="${x}" y="${Y(Math.max(from,to))}" width="${w}" height="${Math.max(1.5,Math.abs(Y(from)-Y(to)))}" rx="2" fill="${c}"/>`+vT(x+w/2,Y(Math.max(from,to))-5,txt,{fs:10,c:'#1b2333',b:1});lab.split('\n').forEach((s,j)=>g+=vT(x+w/2,H-B+14+j*12,s,{fs:9.5}));i++;};
+  parts.forEach(([k,v])=>{bar(k,acc,acc+v,VZ.blue,r1(v));acc+=v;});
+  bar('현재\n합계',0,pq.total,VZ.navy,r1(pq.total));tot=pq.total;
+  const SH=l=>/신용/.test(l)?'신용\nBBB':/납품실적/.test(l)?'납품\n실적':/고도기술/.test(l)?'고도\n기술인증':/일반인증/.test(l)?'일반\n인증':/녹색/.test(l)?'녹색\n인증':/기사/.test(l)?'기사\n인력':/납기/.test(l)?'납기지체\n해소':l.slice(0,6);
+  gains.forEach(x=>{bar('+'+SH(x.label),tot,tot+x.gain,VZ.green,'+'+x.gain);tot+=x.gain;});
+  g+=`<line x1="${L}" x2="${W-R}" y1="${Y(pq.pass)}" y2="${Y(pq.pass)}" stroke="${VZ.red}" stroke-dasharray="6 4" stroke-width="1.5"/>`+vT(W-R,Y(pq.pass)-5,'통과선 '+pq.pass+'점',{a:'end',c:VZ.red,b:1,fs:10.5});
+  let need=pq.pass-pq.total,cnt=0,sum=pq.total;for(const x of gains){if(sum>=pq.pass)break;sum+=x.gain;cnt++;}
+  const dec=pq.ok?`사전심사 예상 ${pq.total}점으로 통과선 ${pq.pass}점을 넘습니다. → 점수 보완보다 서류 준비와 가격자료 정리에 집중합니다.`:`현재 ${pq.total}점, 통과선까지 ${r1(need)}점 부족. → ${sum>=pq.pass?`초록 막대 중 앞의 ${cnt}가지(${gains.slice(0,cnt).map(x=>x.label).join(', ')})만 해도 ${r1(sum)}점으로 통과합니다. 이 순서로 보완 계획을 세웁니다.`:'제시된 보완을 모두 해도 통과선에 못 미치므로 실적 축적 등 장기 준비가 필요합니다.'}`;
+  return {svg:vSvg(W,H,g,'사전심사 점수 계단'),dec};
+}
+/* ⑧ 2단계경쟁력 항목별 득점 */
+function vizComp(D){
+  const c=D.A.comp,rows=[['가격(할인율)',c.price,60],['납기',c.lead,15],['품질관리',c.qc,5],['정책 우대',c.sel,20],['신인도',c.trust,2.5]].map(([k,v,m])=>({k,v:Math.max(0,v),max:m,lab:r1(v)+' / '+m+'점',c:v/m<0.5?VZ.red:VZ.blue}));
+  const gap=[...rows].sort((a,b)=>(b.max-b.v)-(a.max-a.v))[0];
+  const dec=`2단계경쟁 예상 ${c.total}점 / 100점. 가장 많이 잃는 항목은 ${gap.k}(${r1(gap.max-gap.v)}점 손실). → ${gap.k.startsWith('가격')?'수요기관 평가에서 가격 비중이 가장 크므로 할인율을 한 단계 올릴 수 있는 원가 여력부터 확인합니다(가격 위치 차트 참고).':gap.k==='납기'?'납기를 15일 이내로 줄이는 생산·재고 계획이 점수에 가장 효과적입니다.':'정책 우대(지역·여성·장애인·수출 등) 요건을 갖출 수 있는지 확인합니다.'}`;
+  return {svg:vBarRows(rows,{label:'2단계경쟁력 항목'}),dec};
+}
+/* ⑨ 가격 위치: 거래실례 단가 · 협상 계약단가 · 투찰가 · 경쟁사 */
+function vizPrice(D){
+  const wonE=v=>fmt(Math.round(v))+'원';
+  const pr=calcPrice(),rows=priceRowsValid().filter(r=>!r.rel);if(!pr.n)return {svg:vEmpty('「가격 시뮬레이션」에 거래실례 단가를 넣으면 가격 위치가 표시됩니다.'),dec:''};
+  const rival=pr.contract*(1-S.price.rival/100),pts=[...rows.map(r=>({v:Number(r.unit),k:'거래실례',c:VZ.soft})),{v:pr.contract,k:'협상 계약단가',c:VZ.navy},{v:pr.bid,k:'우리 투찰가',c:VZ.green},{v:rival,k:'경쟁사 투찰가',c:VZ.red}];
+  const lo=Math.min(...pts.map(p=>p.v))*0.97,hi=Math.max(...pts.map(p=>p.v))*1.02,W=560,H=170,L=24,R=24,mid=96,X=v=>L+(W-L-R)*(v-lo)/(hi-lo);let g=`<line x1="${L}" x2="${W-R}" y1="${mid}" y2="${mid}" stroke="${VZ.sub}"/>`;
+  [lo,(lo+hi)/2,hi].forEach(v=>g+=vT(X(v),mid+18,wonE(Math.round(v)),{fs:10}));
+  rows.forEach(r=>g+=`<circle cx="${X(Number(r.unit))}" cy="${mid}" r="6" fill="${VZ.soft}" stroke="${VZ.blue}"/>`);
+  g+=vT(X(pr.min),mid-14,'거래실례 '+rows.length+'건 (최저 '+wonE(pr.min)+')',{fs:10});
+  [[pr.contract,'협상 계약단가',VZ.navy,40],[pr.bid,'우리 투찰가',VZ.green,64],[rival,'경쟁사',VZ.red,148]].forEach(([v,k,c,yy])=>{g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${yy<mid?yy+4:mid}" y2="${yy<mid?mid:yy-12}" stroke="${c}" stroke-width="2"/>`+`<circle cx="${X(v)}" cy="${mid}" r="5" fill="${c}"/>`+vT(X(v),yy,k+' '+wonE(Math.round(v)),{fs:10.5,c,b:1});});
+  const win=pr.myScore>=pr.rivalScore;
+  const dec=`최저 거래실례 ${wonE(pr.min)}에서 협상 ${S.price.nego}% → 계약단가 ${wonE(Math.round(pr.contract))}, 2단계 추가할인 ${S.price.extra}% → 투찰가 ${wonE(Math.round(pr.bid))}. 가격점수 우리 ${pr.myScore} vs 경쟁사 ${pr.rivalScore}. → ${win?'현재 할인율로 경쟁사보다 가격점수가 높아 유지합니다.':'경쟁사보다 가격점수가 낮으므로 추가할인율을 경쟁사('+S.price.rival+'%) 수준 이상으로 올릴 수 있는지 원가를 검토합니다.'}`;
+  return {svg:vSvg(W,H,g,'가격 위치'),dec};
+}
+/* ⑩ 준비 일정(간트) */
+function vizGantt(D){
+  const p=D.A.plan,rows=p.rows;if(!rows.length)return {svg:vEmpty('진단을 입력하면 준비 일정이 표시됩니다.'),dec:''};
+  const W=560,rh=22,T=22,L=190,R=16,H=T+rows.length*rh+10,X=w=>L+(W-L-R)*w/(p.total||1);let g='';
+  for(let w=0;w<=p.total;w+=Math.max(2,Math.ceil(p.total/8)))g+=`<line x1="${X(w)}" x2="${X(w)}" y1="${T-4}" y2="${H-6}" stroke="${VZ.grid}"/>`+vT(X(w),T-8,w+'주',{fs:9.5});
+  rows.forEach((r,i)=>{const y=T+i*rh,c=r.k==='prep'?VZ.amber:r.k==='end'?VZ.green:VZ.blue;g+=vT(L-6,y+14,r.t.length>15?r.t.slice(0,15)+'…':r.t,{a:'end',fs:10,c:'#1b2333'})+`<rect x="${X(r.s)}" y="${y+3}" width="${Math.max(3,X(r.e)-X(r.s))}" height="14" rx="3" fill="${c}"/>`;});
+  const long=[...rows].filter(r=>r.k==='prep').sort((a,b)=>(b.e-b.s)-(a.e-a.s))[0];
+  const dec=`지금 시작하면 약 ${r1(p.total)}주 뒤(${dstr(p.eta)}) 종합쇼핑몰 등재 예상, 그중 사전 준비 ${r1(p.prep)}주. → ${long?'가장 오래 걸리는 '+long.t+'('+r1(long.e-long.s)+'주)을 오늘 시작해야 전체 일정이 당겨집니다. ':''}주황 = 우리 준비, 파랑 = 조달청 절차, 초록 = 등재.`;
+  return {svg:vSvg(W,H,g,'준비 일정'),dec};
+}
+/* 요약 지표 타일 */
+function vizKpis(D){
+  const v=D.vend,t=D.trend,pl=D.plan,A=D.A,md=D.rates.length?vMedian(D.rates.map(x=>x.rate)):null;
+  const tiles=[['월평균 조달금액',t?vWon(t.reduce((s,x)=>s+x.amt,0)/t.length):'-',t?(D.trendItem||'')+' · '+t.length+'개월':'조회 전'],['MAS 납품 업체',v?fmt(v.vendors)+'개사':'-',v?'1위 점유율 '+Math.round(v.top[0].share*100)+'%':'조회 전'],['낙찰률 중앙값',md?r1(md)+'%':'-',D.lows.length?'하한율 '+r1(Math.max(...D.lows))+'%':'공고 '+D.rates.length+'건'],['발주계획 합계',pl?vWon(pl.sum):'-',pl?pl.n+'건':'조회 전'],['사전심사 예상',A.pq.total+' / '+A.pq.pass,A.pq.ok?'통과 가능':'미달 '+r1(A.pq.pass-A.pq.total)+'점'],['종합 준비도',A.idx+'점 · '+A.grade,'등재 예상 '+dstr(A.plan.eta)]];
+  return `<div class="viz-kpis">${tiles.map(([k,val,sub],i)=>`<div class="viz-kpi${i>=4&&!A.pq.ok?' warn':''}"><div class="k">${esc(k)}</div><div class="v">${esc(val)}</div><div class="s">${esc(sub)}</div></div>`).join('')}</div>`;
+}
+
 function vizCards(compact){
-  const D=vizData();return VIZ_LIST.map(([id,t,src,fn])=>{const r=fn(D);return `<div class="viz-card" id="viz-${id}"><h3 style="margin:0 0 4px;font-size:15px">${esc(t)}</h3><div class="muted" style="font-size:12px;margin-bottom:6px">출처: ${esc(src)} · ${id==='radar'?'진단 결과':esc(vSrc())}</div>${r.svg}${r.dec?`<div class="viz-dec"><b>▶ 그래서 무엇을 결정하나</b><br>${esc(r.dec)}</div>`:''}</div>`;}).join('');
+  const D=vizData();return VIZ_LIST.map(([id,t,src,fn])=>{const r=fn(D);return (id==='trend'?'<h3 class="viz-sec">A. 시장을 읽는다 ― 나라장터 실데이터</h3>':id==='radar'?'<h3 class="viz-sec">B. 우리 회사를 점검한다 ― 진단 결과</h3>':'')+`<div class="viz-card" id="viz-${id}"><h3 style="margin:0 0 4px;font-size:15px">${esc(t)}</h3><div class="muted" style="font-size:12px;margin-bottom:6px">출처: ${esc(src)} · ${['radar','steps','comp','price','gantt'].includes(id)?'진단 결과':esc(vSrc())}</div>${r.svg}${r.dec?`<div class="viz-dec"><b>▶ 그래서 무엇을 결정하나</b><br>${esc(r.dec)}</div>`:''}</div>`;}).join('');
 }
 function vizDecisions(){const D=vizData();return VIZ_LIST.map(([id,t,,fn])=>({t,dec:fn(D).dec})).filter(x=>x.dec);}
 function renderViz(){const o=$('#vizOut');if(!o)return;const D=vizData();
-  o.innerHTML=(D.trend||D.vend||D.rates.length?'':`<div class="note warn" style="margin-bottom:10px">아직 조회한 조달데이터가 없습니다. 「기업·품목」에서 품목명을 넣고 조회하거나 아래 버튼으로 예시를 불러오세요. <button class="btn sm" id="vizDemo">예시(책상) 불러오기</button></div>`)+`<div class="viz-grid">${vizCards()}</div>`;
+  o.innerHTML=(D.trend||D.vend||D.rates.length?'':`<div class="note warn" style="margin-bottom:10px">아직 조회한 조달데이터가 없습니다. 「기업·품목」에서 품목명을 넣고 조회하거나 아래 버튼으로 예시를 불러오세요. <button class="btn sm" id="vizDemo">예시(책상) 불러오기</button></div>`)+vizKpis(D)+`<div class="viz-grid">${vizCards()}</div>`;
   const b=$('#vizDemo');if(b)b.onclick=async()=>{b.disabled=true;b.textContent='불러오는 중…';await demoFill();go('viz');};}
-function vizReportHtml(){const d=vizDecisions();if(!d.length)return '';return `<div class="card" style="margin-top:12px;break-inside:avoid"><h3 style="margin:0 0 8px">데이터 시각화 기반 의사결정</h3><div class="viz-grid">${vizCards()}</div></div>`;}
-function vizReqText(){const d=vizDecisions();if(!d.length)return [];return ['','■ 데이터로 본 판단 (나라장터 조달데이터 시각화)',...d.map(x=>'  '+x.t.replace(/^[①-⑤]\s*/,'')+': '+x.dec)];}
+function vizReportHtml(){const d=vizDecisions();if(!d.length)return '';return `<div class="card" style="margin-top:12px;break-inside:avoid"><h3 style="margin:0 0 8px">데이터 시각화 기반 의사결정</h3>${vizKpis(vizData())}<div class="viz-grid">${vizCards()}</div></div>`;}
+function vizReqText(){const d=vizDecisions();if(!d.length)return [];return ['','■ 데이터로 본 판단 (나라장터 조달데이터 시각화)',...d.map(x=>'  '+x.t.replace(/^[①-⑩]\s*/,'')+': '+x.dec)];}
 
 function pickBid(i){
   const b=S.bids&&S.bids.list[i];if(!b)return;
