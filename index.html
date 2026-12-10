@@ -1729,8 +1729,8 @@ function vizTrend(D){
   g+=`<line x1="${L}" x2="${W-R}" y1="${Y(avg)}" y2="${Y(avg)}" stroke="${VZ.amber}" stroke-dasharray="5 4"/>`+vT(W-R,Y(avg)-5,'월평균 '+vWon(avg),{a:'end',c:VZ.amber,fs:10});
   g+=`<polyline fill="none" stroke="${VZ.blue}" stroke-width="2.5" points="${a.map((x,i)=>X(i)+','+Y(x.amt)).join(' ')}"/>`;
   a.forEach((x,i)=>{g+=`<circle cx="${X(i)}" cy="${Y(x.amt)}" r="4.5" fill="${VZ.blue}"/>`+vT(X(i),H-B+16,x.ym,{fs:10})+vT(X(i),Y(x.amt)-9,vWon(x.amt),{fs:10,c:VZ.navy,b:1});});
-  const last=a[a.length-1],peak=a.reduce((p,x)=>x.amt>p.amt?x:p,a[0]),ratio=avg?last.amt/avg:1;
-  const dec=`최근(${last.ym}) ${vWon(last.amt)}은 월평균의 ${Math.round(ratio*100)}%이고, 가장 큰 달은 ${peak.ym}(${vWon(peak.amt)})입니다. → ${ratio>=0.9?'수요가 꾸준한 시장이므로 MAS 진입을 추진할 가치가 있습니다. ':'최근 수요가 평균보다 낮으므로 진입 시기와 물량을 보수적으로 잡습니다. '}수요가 몰리는 ${Number(peak.ym.slice(5))}월 전후에 쇼핑몰 등재를 마치는 일정으로 준비합니다.`;
+  const cur=today().slice(0,7),done=a.filter(x=>x.ym!==cur),base=done.length?done:a,last=base[base.length-1],part=a.length>base.length,peak=a.reduce((p,x)=>x.amt>p.amt?x:p,a[0]),bavg=base.reduce((s,x)=>s+x.amt,0)/base.length,ratio=bavg?last.amt/bavg:1;
+  const dec=`최근 마감월(${last.ym}) ${vWon(last.amt)}은 월평균의 ${Math.round(ratio*100)}%${part?'(집계 중인 '+cur+'은 비교에서 제외)':''}이고, 가장 큰 달은 ${peak.ym}(${vWon(peak.amt)})입니다. → ${ratio>=0.9?'수요가 꾸준한 시장이므로 MAS 진입을 추진할 가치가 있습니다. ':'최근 수요가 평균보다 낮으므로 진입 시기와 물량을 보수적으로 잡습니다. '}수요가 몰리는 ${Number(peak.ym.slice(5))}월 전후에 쇼핑몰 등재를 마치는 일정으로 준비합니다.`;
   return {svg:vSvg(W,H,g,'월별 조달금액 추이'),dec};
 }
 /* 2. MAS 납품 상위 업체 점유율 (가로 막대) */
