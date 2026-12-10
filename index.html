@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MAS 진입 준비도 진단 v1.15 · 이유선행정사 제작</title>
+<title>MAS 진입 준비도 진단 v1.16 · 이유선행정사 제작</title>
 <style>
 :root{
   --navy:#14284b; --navy2:#1f3d70; --blue:#2f6fd6; --blue-l:#e8f0fd; --ink:#1b2333; --sub:#5b667a; --line:#dfe4ec;
@@ -175,8 +175,8 @@ input[type=range]{width:100%}
 <header class="top">
   <div class="top-in">
     <div class="brand">
-      <div class="meta">전자조달시스템의 이해 · 이유선행정사 제작 · 261211 제작 · <span id="verTxt">v1.15</span></div>
-      <h1>MAS 진입 준비도 진단 <span class="ver">v1.15 · 이유선행정사 제작</span></h1>
+      <div class="meta">전자조달시스템의 이해 · 재원행정사경영컨설팅 이유선행정사 제작 · 261211 제작 · <span id="verTxt">v1.16</span> · <a href="https://blog.naver.com/onion22222" target="_blank" rel="noopener" style="color:inherit">블로그</a> · <a href="https://www.youtube.com/@jaewonattorneys" target="_blank" rel="noopener" style="color:inherit">유튜브</a></div>
+      <h1>MAS 진입 준비도 진단 <span class="ver">v1.16 · 이유선행정사 제작</span></h1>
       <p>우리 제품을 나라장터 종합쇼핑몰에 올리려면 무엇이 필요한가? 자격요건·사전심사 점수·2단계경쟁력·서류·일정을 한 번에 진단합니다.</p>
     </div>
     <div class="acts">
@@ -416,7 +416,7 @@ input[type=range]{width:100%}
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
             <label class="btn sm">계약 CSV 불러오기<input type="file" id="fileCsv" accept=".csv,text/csv" hidden></label>
             <button class="btn sm" id="btnCsvReset">예시 데이터로</button>
-            <a class="btn sm" download href="261211_이유선행정사_v1.15_MAS계약현황_샘플.csv">샘플 CSV 받기</a>
+            <a class="btn sm" download href="261211_이유선행정사_v1.16_MAS계약현황_샘플.csv">샘플 CSV 받기</a>
             <span id="dataSrc" class="badge b-amber">시연용 가상 데이터</span>
           </div>
         </div>
@@ -424,7 +424,7 @@ input[type=range]{width:100%}
         <div class="item-list"><table><thead><tr><th>품목명</th><th>세부품명번호</th><th class="num">계약업체</th><th class="num" id="thContracts">계약건수</th><th class="num">평균 할인율</th><th class="c">경쟁 강도</th></tr></thead><tbody id="itemRows"></tbody></table></div>
         <div id="itemDetail"></div>
         <details style="margin-top:10px;font-size:13px"><summary style="cursor:pointer;color:var(--blue);font-weight:600">CSV 형식 안내</summary>
-          <p>첫 줄 머리글. 필수 열: <code>세부품명번호, 품목명, 업체명, 계약번호</code> · 선택 열: <code>업체식별번호, 계약금액, 할인율, 기준일</code>. UTF-8과 EUC-KR(엑셀 기본 저장)을 자동 인식합니다. 같은 폴더의 <b>261211_이유선행정사_v1.15_MAS계약현황_샘플.csv</b>로 시험해 보세요. 계약 건수는 계약번호, 업체 수는 업체식별번호(없으면 업체명)로 중복 제거합니다.</p></details>
+          <p>첫 줄 머리글. 필수 열: <code>세부품명번호, 품목명, 업체명, 계약번호</code> · 선택 열: <code>업체식별번호, 계약금액, 할인율, 기준일</code>. UTF-8과 EUC-KR(엑셀 기본 저장)을 자동 인식합니다. 같은 폴더의 <b>261211_이유선행정사_v1.16_MAS계약현황_샘플.csv</b>로 시험해 보세요. 계약 건수는 계약번호, 업체 수는 업체식별번호(없으면 업체명)로 중복 제거합니다.</p></details>
       </div>
     </section>
 
@@ -589,7 +589,7 @@ input[type=range]{width:100%}
         <button class="btn pri" id="btnPrint">인쇄 / PDF 저장</button>
       </div>
       <div id="report"></div>
-      <div class="card no-print" id="selfTestCard"><h2>자체 점검 · 인수조건 자동 검증 <span class="badge b-gray">v1.15</span></h2><p class="lead">진단 계산·첫 회신 분류·CSV 가공·보안·차트를 15개 항목으로 자동 시험합니다. 시험은 복사본으로 하므로 지금 입력은 그대로 남습니다.</p><div style="margin:8px 0"><button class="btn pri" id="btnSelfTest2">자체 점검 실행</button></div><div id="selfTestOut"></div></div>
+      <div class="card no-print" id="selfTestCard"><h2>자체 점검 · 인수조건 자동 검증 <span class="badge b-gray">v1.16</span></h2><p class="lead">진단 계산·첫 회신 분류·CSV 가공·보안·차트를 15개 항목으로 자동 시험합니다. 시험은 복사본으로 하므로 지금 입력은 그대로 남습니다.</p><div style="margin:8px 0"><button class="btn pri" id="btnSelfTest2">자체 점검 실행</button></div><div id="selfTestOut"></div></div>
     </section>
 
     <!-- 8 consult -->
@@ -618,10 +618,12 @@ input[type=range]{width:100%}
           <button class="btn" id="btnPrintReq">인쇄 / PDF</button>
         </div>
         <div class="note" style="margin-top:12px;border:2px solid #cfe0ff">
-          <b>메일로 상담 신청</b> · 받는 곳: 이유선행정사 <b>onion22222@naver.com</b> <button class="btn sm" id="btnMailAddr">주소 복사</button>
+          <b>메일로 상담 신청</b> · 받는 곳: 재원행정사경영컨설팅 이유선행정사 <b>onion22222@naver.com</b> <button class="btn sm" id="btnMailAddr">주소 복사</button>
           <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
             <button class="btn pri" id="btnMailApp">메일 프로그램으로 보내기</button>
             <button class="btn pri" id="btnMailGmail">Gmail로 보내기 (네이버 주소로 전달)</button>
+            <a class="btn" style="text-decoration:none" href="https://blog.naver.com/onion22222" target="_blank" rel="noopener">블로그 보기</a>
+            <a class="btn" style="text-decoration:none" href="https://www.youtube.com/@jaewonattorneys" target="_blank" rel="noopener">유튜브 보기</a>
           </div>
           <div class="muted" style="font-size:12.5px;margin-top:6px">누르면 ① 상담요청서 전문이 클립보드에 복사되고 ② 받는 사람·제목·요약이 채워진 메일 창이 열립니다. 본문 아래에 붙여 넣기(Ctrl+V) 후 [보내기]를 누르세요. 메일 프로그램이 없는 PC는 Gmail 버튼이나 [주소 복사] 후 네이버·다음 등 쓰시는 메일에서 보내면 됩니다. 인증키는 메일에 들어가지 않습니다.</div>
         </div>
@@ -646,12 +648,12 @@ input[type=range]{width:100%}
     </div>
   </aside>
 </div>
-<div class="foot">이유선행정사 제작 · 261211 제작 · v1.15 · MAS 진입 준비도 진단 · 근거: 조달청 다수공급자계약 업무처리규정·입찰참가자격 사전심사 세부기준·2단계경쟁 업무처리기준(2026. 1. 개정 반영). 사전 진단용이며 법적 판단이 아닙니다.</div>
+<div class="foot"><div style="margin-bottom:6px"><b>재원행정사경영컨설팅</b> 이유선행정사 · <a href="https://blog.naver.com/onion22222" target="_blank" rel="noopener">블로그</a> · <a href="https://www.youtube.com/@jaewonattorneys" target="_blank" rel="noopener">유튜브</a> · <a href="mailto:onion22222@naver.com">onion22222@naver.com</a></div>이유선행정사 제작 · 261211 제작 · v1.16 · MAS 진입 준비도 진단 · 근거: 조달청 다수공급자계약 업무처리규정·입찰참가자격 사전심사 세부기준·2단계경쟁 업무처리기준(2026. 1. 개정 반영). 사전 진단용이며 법적 판단이 아닙니다.</div>
 <div class="toast" id="toast"></div>
 
 <script>
 'use strict';
-const APP = {name:'MAS진입준비도진단', ver:'v1.15', made:'261211', by:'이유선행정사'};
+const APP = {name:'MAS진입준비도진단', ver:'v1.16', made:'261211', by:'이유선행정사'};
 const TAG = APP.made + '_' + APP.by + '_' + APP.ver;
 const LABEL = APP.by + ' 제작 · ' + APP.made + ' 제작 · ' + APP.ver;
 const LS_KEY = 'mas-diag-' + APP.ver;
@@ -1797,7 +1799,7 @@ function vizRadar(D){
 }
 const VIZ_LIST=[['trend','① 시장 규모: 월별 조달금액 추이','나라장터쇼핑몰 품목정보 · 월별 집계',vizTrend],['vend','② 경쟁 구조: MAS 납품 상위 업체 점유율','나라장터쇼핑몰 품목정보 · 납품요구 실적',vizVend],['rate','③ 가격 수준: 공고별 낙찰률 분포','계약과정통합공개 · 입찰공고정보(낙찰하한율)',vizRate],['plan','④ 수요 시점: 발주계획 기관별 금액','발주계획현황',vizPlan],['funnel','⑤ 업무 흐름: 조달 단계별 건수','발주계획·사전규격·입찰공고·계약과정·쇼핑몰 품목정보',vizFunnel],
  ['radar','⑥ 우리 회사 준비도 레이더','진단 입력값(사전심사·필수요건·서류·2단계경쟁력)',vizRadar],['steps','⑦ 사전심사 점수 → 통과선까지','사전심사 배점표(2026. 1. 개정) · 진단 입력값',vizSteps],['comp','⑧ 2단계경쟁력 항목별 득점','2단계경쟁 평가 기준 · 진단 입력값',vizComp],['price','⑨ 가격 위치: 거래실례 → 계약단가 → 투찰가','가격 시뮬레이션 입력값',vizPrice],['gantt','⑩ 등재까지 준비 일정','필수요건·조달청 처리 기간',vizGantt]];
-/* ───── v1.15: 시각화 추가 (요약 지표·깔때기·점수 계단·2단계 항목·가격 위치·준비 일정) ───── */
+/* ───── v1.16: 시각화 추가 (요약 지표·깔때기·점수 계단·2단계 항목·가격 위치·준비 일정) ───── */
 function vBarRows(rows,opt){ // rows:[{k,v,max,lab,c}]
   const W=560,rh=opt&&opt.rh||28,T=6,L=opt&&opt.L||130,R=110,H=T+rows.length*rh+6;let g='';
   rows.forEach((x,i)=>{const y=T+i*rh,full=W-L-R,w=full*clamp(x.v/(x.max||1),0,1);
@@ -2149,7 +2151,7 @@ function makeRequest(){
     `■ 첫 회신 제안 업무 (진단 기준)`,'  '+(()=>{const f=firstReply();return f.t+' — '+f.why;})(),'  ※ 실제 서비스 범위와 상담 채널은 행정사와 협의해 정합니다.','',...(bidReqText()?[bidReqText(),'']:[]),...(()=>{const v=vizReqText();return v.length?[...v.slice(1),'']:[];})(),
     `■ 희망 대행 범위`,svc.length?svc.map(x=>'  - '+x).join('\n'):'  - (선택 없음)','',
     `■ 요청사항`,'  '+(C.memo||'-'),'',reportSummaryText(),'',
-    '※ 이 요청서는 브라우저에서 만들어졌으며 자동 전송되지 않습니다. 접수처: 이유선행정사 onion22222@naver.com'].join('\n');
+    '※ 이 요청서는 브라우저에서 만들어졌으며 자동 전송되지 않습니다. 접수처: 재원행정사경영컨설팅 이유선행정사 onion22222@naver.com · 블로그 https://blog.naver.com/onion22222 · 유튜브 https://www.youtube.com/@jaewonattorneys'].join('\n');
   $('#reqText').value=t;return t;
 }
 
@@ -2248,7 +2250,7 @@ function demo(){
   return s;
 }
 
-/* v1.15: 자체 점검(인수조건 자동 검증) — 현재 입력은 건드리지 않고 복사본으로 시험한 뒤 원래대로 되돌림 */
+/* v1.16: 자체 점검(인수조건 자동 검증) — 현재 입력은 건드리지 않고 복사본으로 시험한 뒤 원래대로 되돌림 */
 let SELFTEST_LAST=null;
 function selfTest(){
   const keep=JSON.stringify(S),lr=LAST_ROWS,res=[];
@@ -2291,12 +2293,12 @@ function stInit(){
   renderSelfTest();
 }
 
-/* v1.15: 상담 신청 메일 — 서버 없이 사용자의 메일 프로그램/Gmail로 행정사에게 보냄 */
+/* v1.16: 상담 신청 메일 — 서버 없이 사용자의 메일 프로그램/Gmail로 행정사에게 보냄 */
 const CONSULT_TO='onion22222@naver.com';
 function mailParts(){
   const full=makeRequest(),A=calcAll(),f=firstReply(A),C=S.consult;
   const su=`[MAS 상담 신청] ${S.info.company||'업체명 미입력'} · ${S.info.item||'품목 미정'} · 첫 회신: ${f.t}`;
-  const body=[`이유선행정사님께, MAS 진입 상담을 신청합니다.`,'',
+  const body=[`재원행정사경영컨설팅 이유선행정사님께, MAS 진입 상담을 신청합니다.`,'',
     `· 업체명: ${S.info.company||'-'}`,`· 담당자: ${C.name||'-'}`,`· 연락처: ${C.phone||'-'}`,`· 이메일: ${C.email||'-'}`,`· 희망 상담: ${C.when||'-'}`,
     `· 품목: ${S.info.item||'-'}${S.info.code?' ('+S.info.code+')':''}`,
     `· 첫 회신 제안 업무: ${f.t}`,`· 사전심사 예상: ${A.pq.total}점 / 통과선 ${A.pq.pass}점`,`· 종합 준비도: ${A.idx}점 ${A.grade}등급`,
