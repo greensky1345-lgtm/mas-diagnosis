@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MAS 진입 준비도 진단 v1.13 · 이유선행정사 제작</title>
+<title>MAS 진입 준비도 진단 v1.14 · 이유선행정사 제작</title>
 <style>
 :root{
   --navy:#14284b; --navy2:#1f3d70; --blue:#2f6fd6; --blue-l:#e8f0fd; --ink:#1b2333; --sub:#5b667a; --line:#dfe4ec;
@@ -175,12 +175,13 @@ input[type=range]{width:100%}
 <header class="top">
   <div class="top-in">
     <div class="brand">
-      <div class="meta">전자조달시스템의 이해 · 이유선행정사 제작 · 261211 제작 · <span id="verTxt">v1.13</span></div>
-      <h1>MAS 진입 준비도 진단 <span class="ver">v1.13 · 이유선행정사 제작</span></h1>
+      <div class="meta">전자조달시스템의 이해 · 이유선행정사 제작 · 261211 제작 · <span id="verTxt">v1.14</span></div>
+      <h1>MAS 진입 준비도 진단 <span class="ver">v1.14 · 이유선행정사 제작</span></h1>
       <p>우리 제품을 나라장터 종합쇼핑몰에 올리려면 무엇이 필요한가? 자격요건·사전심사 점수·2단계경쟁력·서류·일정을 한 번에 진단합니다.</p>
     </div>
     <div class="acts">
       <button class="btn pri" id="btnDemo">예시 기업 불러오기</button>
+      <button class="btn ghost" id="btnSelfTest" title="계산·분류·데이터 가공·보안 14개 항목을 자동 점검">자체 점검</button>
       <button class="btn ghost" id="btnExport">진단 저장(JSON)</button>
       <label class="btn ghost" style="display:inline-flex;align-items:center">진단 불러오기<input type="file" id="fileJson" accept=".json,application/json" hidden></label>
       <button class="btn ghost" id="btnReset">초기화</button>
@@ -415,7 +416,7 @@ input[type=range]{width:100%}
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
             <label class="btn sm">계약 CSV 불러오기<input type="file" id="fileCsv" accept=".csv,text/csv" hidden></label>
             <button class="btn sm" id="btnCsvReset">예시 데이터로</button>
-            <a class="btn sm" download href="261211_이유선행정사_v1.13_MAS계약현황_샘플.csv">샘플 CSV 받기</a>
+            <a class="btn sm" download href="261211_이유선행정사_v1.14_MAS계약현황_샘플.csv">샘플 CSV 받기</a>
             <span id="dataSrc" class="badge b-amber">시연용 가상 데이터</span>
           </div>
         </div>
@@ -423,7 +424,7 @@ input[type=range]{width:100%}
         <div class="item-list"><table><thead><tr><th>품목명</th><th>세부품명번호</th><th class="num">계약업체</th><th class="num" id="thContracts">계약건수</th><th class="num">평균 할인율</th><th class="c">경쟁 강도</th></tr></thead><tbody id="itemRows"></tbody></table></div>
         <div id="itemDetail"></div>
         <details style="margin-top:10px;font-size:13px"><summary style="cursor:pointer;color:var(--blue);font-weight:600">CSV 형식 안내</summary>
-          <p>첫 줄 머리글. 필수 열: <code>세부품명번호, 품목명, 업체명, 계약번호</code> · 선택 열: <code>업체식별번호, 계약금액, 할인율, 기준일</code>. UTF-8과 EUC-KR(엑셀 기본 저장)을 자동 인식합니다. 같은 폴더의 <b>261211_이유선행정사_v1.13_MAS계약현황_샘플.csv</b>로 시험해 보세요. 계약 건수는 계약번호, 업체 수는 업체식별번호(없으면 업체명)로 중복 제거합니다.</p></details>
+          <p>첫 줄 머리글. 필수 열: <code>세부품명번호, 품목명, 업체명, 계약번호</code> · 선택 열: <code>업체식별번호, 계약금액, 할인율, 기준일</code>. UTF-8과 EUC-KR(엑셀 기본 저장)을 자동 인식합니다. 같은 폴더의 <b>261211_이유선행정사_v1.14_MAS계약현황_샘플.csv</b>로 시험해 보세요. 계약 건수는 계약번호, 업체 수는 업체식별번호(없으면 업체명)로 중복 제거합니다.</p></details>
       </div>
     </section>
 
@@ -588,6 +589,7 @@ input[type=range]{width:100%}
         <button class="btn pri" id="btnPrint">인쇄 / PDF 저장</button>
       </div>
       <div id="report"></div>
+      <div class="card no-print" id="selfTestCard"><h2>자체 점검 · 인수조건 자동 검증 <span class="badge b-gray">v1.14</span></h2><p class="lead">진단 계산·첫 회신 분류·CSV 가공·보안·차트를 14개 항목으로 자동 시험합니다. 시험은 복사본으로 하므로 지금 입력은 그대로 남습니다.</p><div style="margin:8px 0"><button class="btn pri" id="btnSelfTest2">자체 점검 실행</button></div><div id="selfTestOut"></div></div>
     </section>
 
     <!-- 8 consult -->
@@ -636,12 +638,12 @@ input[type=range]{width:100%}
     </div>
   </aside>
 </div>
-<div class="foot">이유선행정사 제작 · 261211 제작 · v1.13 · MAS 진입 준비도 진단 · 근거: 조달청 다수공급자계약 업무처리규정·입찰참가자격 사전심사 세부기준·2단계경쟁 업무처리기준(2026. 1. 개정 반영). 사전 진단용이며 법적 판단이 아닙니다.</div>
+<div class="foot">이유선행정사 제작 · 261211 제작 · v1.14 · MAS 진입 준비도 진단 · 근거: 조달청 다수공급자계약 업무처리규정·입찰참가자격 사전심사 세부기준·2단계경쟁 업무처리기준(2026. 1. 개정 반영). 사전 진단용이며 법적 판단이 아닙니다.</div>
 <div class="toast" id="toast"></div>
 
 <script>
 'use strict';
-const APP = {name:'MAS진입준비도진단', ver:'v1.13', made:'261211', by:'이유선행정사'};
+const APP = {name:'MAS진입준비도진단', ver:'v1.14', made:'261211', by:'이유선행정사'};
 const TAG = APP.made + '_' + APP.by + '_' + APP.ver;
 const LABEL = APP.by + ' 제작 · ' + APP.made + ' 제작 · ' + APP.ver;
 const LS_KEY = 'mas-diag-' + APP.ver;
@@ -1671,7 +1673,7 @@ function renderDemoCard(){
    ${f?`<div style="margin-top:8px"><div class="muted" style="font-size:12.5px;margin-bottom:4px">이 공고의 연결 흐름 (계약과정통합공개)</div>${flowSteps(f)}</div>`:''}
   </div>
   ${fd?`<div class="note" style="background:#fff;border:1px solid var(--line);margin-top:8px"><b>끝까지 간 예 · ${esc(fd.bidNm)}</b> <span class="muted" style="font-size:12.5px">발주계획 → 공고 → 낙찰 → 계약</span><div style="margin-top:6px">${flowSteps(fd)}</div></div>`:''}
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn pri" id="demoFill">시연 값 채우기 (가구 제조사 예시 + 이 공고)</button><button class="btn" id="demoGo">조회 화면으로</button><button class="btn" id="demoUq">통합 조회 열기</button></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn pri" id="demoFill">시연 값 채우기 (가구 제조사 예시 + 이 공고)</button><button class="btn pri" id="btnDemoViz">예시 기업으로 바로 시각화 보기 →</button><button class="btn" id="demoGo">조회 화면으로</button><button class="btn" id="demoUq">통합 조회 열기</button></div>
   <p class="muted" style="font-size:12px;margin:6px 0 0">업체·준비 상태는 시연용 가상 입력이고, 공고·발주계획·사전규격·낙찰·계약은 나라장터 실조회 자료입니다.</p>`;
   $('#demoFill').onclick=demoFill;
   $('#demoGo').onclick=()=>{go('company');setTimeout(()=>$('#bidBox').scrollIntoView({behavior:'smooth'}),120);};
@@ -1787,7 +1789,7 @@ function vizRadar(D){
 }
 const VIZ_LIST=[['trend','① 시장 규모: 월별 조달금액 추이','나라장터쇼핑몰 품목정보 · 월별 집계',vizTrend],['vend','② 경쟁 구조: MAS 납품 상위 업체 점유율','나라장터쇼핑몰 품목정보 · 납품요구 실적',vizVend],['rate','③ 가격 수준: 공고별 낙찰률 분포','계약과정통합공개 · 입찰공고정보(낙찰하한율)',vizRate],['plan','④ 수요 시점: 발주계획 기관별 금액','발주계획현황',vizPlan],['funnel','⑤ 업무 흐름: 조달 단계별 건수','발주계획·사전규격·입찰공고·계약과정·쇼핑몰 품목정보',vizFunnel],
  ['radar','⑥ 우리 회사 준비도 레이더','진단 입력값(사전심사·필수요건·서류·2단계경쟁력)',vizRadar],['steps','⑦ 사전심사 점수 → 통과선까지','사전심사 배점표(2026. 1. 개정) · 진단 입력값',vizSteps],['comp','⑧ 2단계경쟁력 항목별 득점','2단계경쟁 평가 기준 · 진단 입력값',vizComp],['price','⑨ 가격 위치: 거래실례 → 계약단가 → 투찰가','가격 시뮬레이션 입력값',vizPrice],['gantt','⑩ 등재까지 준비 일정','필수요건·조달청 처리 기간',vizGantt]];
-/* ───── v1.13: 시각화 추가 (요약 지표·깔때기·점수 계단·2단계 항목·가격 위치·준비 일정) ───── */
+/* ───── v1.14: 시각화 추가 (요약 지표·깔때기·점수 계단·2단계 항목·가격 위치·준비 일정) ───── */
 function vBarRows(rows,opt){ // rows:[{k,v,max,lab,c}]
   const W=560,rh=opt&&opt.rh||28,T=6,L=opt&&opt.L||130,R=110,H=T+rows.length*rh+6;let g='';
   rows.forEach((x,i)=>{const y=T+i*rh,full=W-L-R,w=full*clamp(x.v/(x.max||1),0,1);
@@ -1937,10 +1939,11 @@ function aggregate(rows){
   const miss=need.filter(n=>ix(n)<0);
   if(miss.length)throw new Error('필수 열이 없습니다: '+miss.join(', ')+(head.some(h=>/입찰공고번호|사전규격번호|미니샵/.test(h))?' — 이 파일은 공고·미니샵 목록이라 업체·계약 집계에 쓸 수 없습니다. 조달데이터허브의 다수공급자계약 품목·납품요구 실적 파일이나 위 OpenAPI 조회를 쓰세요.':''));
   const iC=ix('세부품명번호'),iN=ix('품목명'),iV=ix('업체명'),iK=ix('계약번호'),iB=ix('업체식별번호'),iA=ix('계약금액'),iD=ix('할인율'),iT=ix('기준일');
-  const map=new Map();let bad=0,latest='';
+  const map=new Map();let bad=0,latest='',noBiz=0;
   rows.slice(1).forEach(r=>{
     const code=(r[iC]||'').trim(),name=(r[iN]||'').trim(),vend=(r[iV]||'').trim(),no=(r[iK]||'').trim();
     if(!code||!name||!vend||!no){bad++;return;}
+    if(iB<0||!(r[iB]||'').trim())noBiz++;
     const key=code+'|'+name;
     if(!map.has(key))map.set(key,{code,name,v:new Set(),k:new Set(),amt:[],dc:[]});
     const m=map.get(key);m.v.add(iB>=0&&(r[iB]||'').trim()?r[iB].trim():vend);m.k.add(no);
@@ -1951,7 +1954,7 @@ function aggregate(rows){
   const items=[...map.values()].map(m=>({code:m.code,name:m.name,vendors:m.v.size,contracts:m.k.size,disc:m.dc.length?m.dc.reduce((a,b)=>a+b,0)/m.dc.length:null,avgAmt:m.amt.length?m.amt.reduce((a,b)=>a+b,0)/m.amt.length:null}));
   items.sort((a,b)=>b.vendors-a.vendors);
   LAST_ROWS={head,rows:rows.slice(1)};
-  return {items,bad,latest,n:rows.length-1};
+  return {items,bad,latest,n:rows.length-1,noBiz};
 }
 
 /* ───── 결과 카드 ───── */
@@ -2184,7 +2187,7 @@ function bindStatic(){
   $('#fileJson').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>5*1024*1024)throw new Error('size');const j=JSON.parse((await f.text()).replace(/^﻿/,''));const dt=j.data||j;if(!dt||typeof dt!=='object'||!dt.info||!dt.gate)throw new Error('shape');S=merge(blank(),dt);fillForm();renderAll();toast('진단을 불러왔습니다');}catch(err){toast('이 앱에서 저장한 진단 JSON이 아닙니다. 기존 입력을 그대로 둡니다');}e.target.value='';};
   $('#btnReset').onclick=()=>{if(!confirmReset())return;S=blank();fillForm();renderAll();toast('초기화했습니다');};
   $('#btnDemo').onclick=()=>{S=demo();fillForm();renderAll();go('report');toast('예시 기업을 불러왔습니다 · 조달데이터 조회 중');runAll(false);};
-  $('#fileCsv').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(!/\.csv$/i.test(f.name))throw new Error('CSV 파일(.csv)만 불러올 수 있습니다. 엑셀 파일은 \'다른 이름으로 저장 → CSV\'로 바꿔 주세요');if(f.size>20*1024*1024)throw new Error('20MB를 넘는 파일은 나눠서 불러와 주세요');if(!f.size)throw new Error('빈 파일입니다');const t=await readCsvFile(f);const rows=parseCSV(t);if(rows.length<2)throw new Error('데이터 행이 없습니다');const a=aggregate(rows);if(!a.items.length)throw new Error('집계할 수 있는 행이 없습니다(필수값이 모두 빈 행)');DATA={src:'csv',items:a.items,msg:`${f.name}: ${fmt(a.n)}행 → 품목 ${fmt(a.items.length)}개 집계${a.bad?`, 필수값 빠진 ${a.bad}행 제외`:''}${a.latest?`, 최신 기준일 ${a.latest}`:''}`};renderItems();toast('CSV를 불러왔습니다');}catch(err){DATA.msg='불러오기 실패: '+err.message+' · 기존 목록을 그대로 둡니다.';renderItems();toast('CSV를 불러오지 못했습니다');}e.target.value='';};
+  $('#fileCsv').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(!/\.csv$/i.test(f.name))throw new Error('CSV 파일(.csv)만 불러올 수 있습니다. 엑셀 파일은 \'다른 이름으로 저장 → CSV\'로 바꿔 주세요');if(f.size>20*1024*1024)throw new Error('20MB를 넘는 파일은 나눠서 불러와 주세요');if(!f.size)throw new Error('빈 파일입니다');const t=await readCsvFile(f);const rows=parseCSV(t);if(rows.length<2)throw new Error('데이터 행이 없습니다');const a=aggregate(rows);if(!a.items.length)throw new Error('집계할 수 있는 행이 없습니다(필수값이 모두 빈 행)');DATA={src:'csv',items:a.items,msg:`${f.name}: ${fmt(a.n)}행 → 품목 ${fmt(a.items.length)}개 집계${a.bad?`, 필수값 빠진 ${a.bad}행 제외`:''}${a.latest?`, 최신 기준일 ${a.latest}`:''}${a.noBiz?` · 주의: 업체식별번호 없는 ${fmt(a.noBiz)}행은 업체명으로 셌습니다(이름이 조금 다른 같은 업체는 따로 셀 수 있음)`:''}`};renderItems();toast(a.noBiz?'CSV를 불러왔습니다 · 업체식별번호 누락 '+a.noBiz+'행':'CSV를 불러왔습니다');}catch(err){DATA.msg='불러오기 실패: '+err.message+' · 기존 목록을 그대로 둡니다.';renderItems();toast('CSV를 불러오지 못했습니다');}e.target.value='';};
   try{const k=localStorage.getItem(KEY_LS);if(k){$('#apiKey').value=k;$('#apiKeep').checked=true;}}catch(e){}
   $('#apiKeep').onchange=e=>{try{if(e.target.checked){const k=apiKey();if(k)localStorage.setItem(KEY_LS,k);}else localStorage.removeItem(KEY_LS);}catch(_){}};
   $('#btnApi').onclick=runApi;
@@ -2237,8 +2240,50 @@ function demo(){
   return s;
 }
 
+/* v1.14: 자체 점검(인수조건 자동 검증) — 현재 입력은 건드리지 않고 복사본으로 시험한 뒤 원래대로 되돌림 */
+let SELFTEST_LAST=null;
+function selfTest(){
+  const keep=JSON.stringify(S),lr=LAST_ROWS,res=[];
+  const T=(area,name,fn)=>{try{const [ok,detail]=fn();res.push({area,name,ok:!!ok,detail:String(detail)});}catch(e){res.push({area,name,ok:false,detail:'오류: '+e.message});}};
+  const allOk=()=>{S=demo();GATES.forEach(g=>S.gate[g.id]='y');S.pq.credit='BBB';DOCS.forEach(gr=>gr.items.forEach(([id])=>S.docs[id]=true));};
+  try{
+    T('진단 계산','예시 기업 사전심사 52.4점 → 통과선 65점 미달',()=>{S=demo();const r=calcPQ();return [r.total===52.4&&!r.ok,`${r.total}점 / 통과선 ${r.pass}점`];});
+    T('진단 계산','신용평가 BBB 확보만으로 통과선 위로',()=>{S=demo();S.pq.credit='BBB';const r=calcPQ();return [r.ok,`${r.total}점 (통과)`];});
+    T('진단 계산','부정당 제재(−5)와 거래정지(−10)는 큰 감점 하나만',()=>{S=demo();const b=calcPQ().total;S.pq.sanction='-5';S.pq.suspend='-10';const a=calcPQ().total;return [r1(b-a)===10,`${b} → ${a}점 (−${r1(b-a)}, 합산 −15 아님)`];});
+    T('진단 계산','결격 요건이 있으면 등급은 C 이하',()=>{S=demo();const A=calcAll();return [A.gate.fails.length>0&&'SAB'.indexOf(A.grade)<0,`결격 ${A.gate.fails.length}건 · 지수 ${A.idx}점 → ${A.grade}등급`];});
+    T('진단 계산','거래실례: 특수관계인(계열사) 거래 제외 후 3건 인정',()=>{S=demo();const p=calcPrice();return [p.n===3&&p.excluded===1,`입력 4건 → 인정 ${p.n}건 · 제외 ${p.excluded}건`];});
+    T('첫 회신 분류','공고 미확인 → 「품목·공고 사전검토」',()=>{S=demo();S.info.notice='no';const f=firstReply();return [f.id==='notice',f.t];});
+    T('첫 회신 분류','공고 확인 + 증빙 부족 → 「증빙 검토」',()=>{S=demo();const f=firstReply();return [f.id==='evidence',f.t];});
+    T('첫 회신 분류','모든 요건·서류 충족 → 「신청서류 검토」',()=>{allOk();const f=firstReply();return [f.id==='apply',f.t];});
+    T('첫 회신 분류','품목명이 비어도 잠정 품목으로 진행',()=>{S=demo();S.info.item='';S.info.tentative=true;S.info.notice='no';const f=firstReply();return [f.id==='notice'&&/잠정/.test(f.why),f.t+' · "품목명 잠정" 안내'];});
+    T('데이터 가공','CSV 필수 열이 빠지면 이유를 알려 줌',()=>{try{aggregate([['품목명','업체명'],['책상','가']]);return [false,'오류 없이 통과됨'];}catch(e){return [/필수 열/.test(e.message),e.message.split(' — ')[0]];}});
+    T('데이터 가공','계약번호·업체식별번호로 중복 제거',()=>{const a=aggregate([['세부품명번호','품목명','업체명','계약번호','업체식별번호'],['5610170301','책상','가구','K1','111'],['5610170301','책상','가구','K1','111'],['5610170301','책상','가구(주)','K2','111'],['5610170301','책상','나구','K3','222']]);const it=a.items[0];return [it.contracts===3&&it.vendors===2,`4행 → 계약 ${it.contracts}건 · 업체 ${it.vendors}개`];});
+    T('데이터 가공','세부품명번호 앞자리 0 보존',()=>{const r=parseCSV('세부품명번호,품목명\n0123456789,x\n');return [r[1][0]==='0123456789',r[1][0]];});
+    T('보안','진단 저장(JSON)·상담요청서에 인증키 없음',()=>{S=demo();const k=apiKey()||'';const j=JSON.stringify({app:APP,data:S});const t=makeRequest();return [k.length<8||(!j.includes(k)&&!t.includes(k)),'저장 파일·요청서에서 키 문자열 0건'];});
+  }finally{S=JSON.parse(keep);LAST_ROWS=lr;fillForm();renderAll();makeRequest();}
+  // 차트: 현재 화면 데이터 기준
+  T('시각화','차트 10종 카드 생성',()=>{const n=(vizCards().match(/class="viz-card/g)||[]).length;return [n===10,`${n}종`];});
+  SELFTEST_LAST={at:new Date(),res};renderSelfTest();
+  const ok=res.filter(r=>r.ok).length;toast(`자체 점검 ${ok}/${res.length} 통과`);
+  return res;
+}
+function renderSelfTest(){
+  const box=$('#selfTestOut');if(!box)return;
+  if(!SELFTEST_LAST){box.innerHTML='<p class="muted" style="margin:0">아직 실행하지 않았습니다. 버튼을 누르면 1초 안에 끝나며, 지금 입력한 내용은 바뀌지 않습니다.</p>';return;}
+  const r=SELFTEST_LAST.res,ok=r.filter(x=>x.ok).length;
+  box.innerHTML=`<div class="note ${ok===r.length?'ok':'warn'}" style="margin-bottom:8px"><b>${ok} / ${r.length} 통과</b> · ${dstr(SELFTEST_LAST.at)} ${String(SELFTEST_LAST.at.getHours()).padStart(2,'0')}:${String(SELFTEST_LAST.at.getMinutes()).padStart(2,'0')} 실행</div>
+  <table><thead><tr><th style="width:44px">No</th><th style="width:110px;white-space:nowrap">영역</th><th>점검 내용</th><th>실제 결과</th><th style="width:64px;white-space:nowrap">판정</th></tr></thead><tbody>
+  ${r.map((x,i)=>`<tr><td style="text-align:center">${i+1}</td><td style="text-align:center;white-space:nowrap">${esc(x.area)}</td><td>${esc(x.name)}</td><td>${esc(x.detail)}</td><td style="text-align:center;white-space:nowrap"><span class="badge ${x.ok?'b-green':'b-red'}">${x.ok?'통과':'실패'}</span></td></tr>`).join('')}
+  </tbody></table>`;
+}
+function stInit(){
+  ['#btnSelfTest','#btnSelfTest2'].forEach(s=>{const b=$(s);if(b)b.onclick=()=>{selfTest();if(s==='#btnSelfTest'){go('report');setTimeout(()=>{const c=$('#selfTestCard');if(c)c.scrollIntoView({behavior:'smooth'});},150);}};});
+  const v=$('#btnDemoViz');if(v)v.onclick=async()=>{await demoFill();go('viz');window.scrollTo({top:0,behavior:'smooth'});};
+  renderSelfTest();
+}
+
 /* ───── 시작 ───── */
-bindStatic();bind18();fillForm();renderAll();renderDemoCard();go('intro');
+bindStatic();bind18();fillForm();renderAll();renderDemoCard();stInit();go('intro');
 /* v1.7: 처음 열면 품목 '책상'으로 6개 서비스를 바로 조회해 모든 칸을 채움(실패 시 저장본) */
 if(!S.bids&&!S.pres&&!S.plans){if(!S.info.item){S.info.item='책상';fillForm();save();}setTimeout(()=>runAll(false),300);}
 </script>
